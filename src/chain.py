@@ -13,6 +13,7 @@ that processes user queries about supply chain data. The pipeline includes:
 
 Prompts are loaded via the Prompty templates for all LLM interactionss.
 """
+#####  BRANCH 1 #########
 
 import os
 import json
@@ -69,7 +70,7 @@ def get_llm(overrides: Dict[str, Any] = None):
         return ChatOpenAI()
 
 
-def get_judge_llm(temperature=0.0, overrides: Dict[str, Any] = None):
+def get_judge_llm(overrides: Dict[str, Any] = None):
     """
     Initialize and return the LLM Judge instance.
 

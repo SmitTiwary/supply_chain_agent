@@ -104,3 +104,10 @@ This project includes a Dockerfile that can be used for deplpoyment including Az
 - **GPT-5 Mini**: Intent classification, code generation, response synthesis.
 - **GPT-4.1**: LLM Judge for code validation.
 - **Text-Embedding-3-Small**: RAG embeddings.
+
+cd /Users/smit.tiwary/Documents/MSGenAI_Week13_LLMOps_1_Code
+./.venv/bin/python -m pip install -U opentelemetry-exporter-otlp-proto-grpc opentelemetry-sdk
+
+./.venv/bin/python -c "import chromadb"
+
+./.venv/bin/python -m streamlit run src/app.py

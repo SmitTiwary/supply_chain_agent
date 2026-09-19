@@ -13,7 +13,6 @@ that processes user queries about supply chain data. The pipeline includes:
 
 Prompts are loaded via the Prompty templates for all LLM interactionss.
 """
-#####  BRANCH 1 #########
 
 import os
 import json
@@ -26,7 +25,6 @@ from langchain_prompty import create_chat_prompt
 from langchain_openai import AzureChatOpenAI, ChatOpenAI
 from langchain_experimental.utilities.python import PythonREPL
 from langchain_core.output_parsers import StrOutputParser, JsonOutputParser
-
 import matplotlib.pyplot as plt
 import seaborn as sns
 
@@ -70,7 +68,7 @@ def get_llm(overrides: Dict[str, Any] = None):
         return ChatOpenAI()
 
 
-def get_judge_llm(overrides: Dict[str, Any] = None):
+def get_judge_llm(temperature=0.0, overrides: Dict[str, Any] = None):
     """
     Initialize and return the LLM Judge instance.
 
@@ -330,4 +328,4 @@ class SupplyChainAssistant:
 
 if __name__ == "__main__":
     assistant = SupplyChainAssistant()
-    print(assistant.execute_query("What are the total sales?"))
+    print(assistant.execute_query("can you plot the top 5 customers with their sales"))

@@ -12,7 +12,7 @@ prompty
 openai
 langchain
 langchain-core
-langchain-community
+langchain-community==0.4.1  # pinned: ragas hard-imports langchain_community.chat_models.vertexai, removed in 0.4.2
 langchain-openai
 langchain-prompty
 langchain-experimental>=0.0.1

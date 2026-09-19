@@ -13,4 +13,4 @@ This directory contains the core application logic.
 - **`vector_store.py`**: Abstract interface for vector storage, supporting `ChromaVectorStore` and `AzureVectorStore`.
 - **`config.py`**: Manages environment variables and sets up OpenTelemetry (logging/tracing).
 
-
+- sentence for testing

@@ -15,12 +15,12 @@ import logging
 from dotenv import load_dotenv
 
 # Load environment variables from .env file
-load_dotenv()
+load_dotenv() #{k1:v1, k2:v2, k3:v3}
 
 # Configure application-wide logging
-logger = logging.getLogger("supply_chain_llmops")
-logger.setLevel(logging.INFO)
-handler = logging.StreamHandler()
+logger = logging.getLogger("supply_chain_llmops") #supply_chain_llmops:name of the logger
+logger.setLevel(logging.INFO) #logging.INFO: to log the info level
+handler = logging.StreamHandler() #logging.StreamHandler(): to log to the console
 handler.setFormatter(logging.Formatter("%(levelname)s:%(name)s:%(message)s"))
 logger.addHandler(handler)
 
@@ -45,7 +45,7 @@ class Config:
         AZURE_SEARCH_KEY (str): Azure AI Search API key (if using Azure)
         AZURE_SEARCH_INDEX (str): Azure AI Search index name (if using Azure)
     """
-
+    # dict = {k1:v1, k2:v2, k3:v3} , dict.get(k1) = v1, dict.get(k2) = v2, dict.get(k3) = v3
     OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
     AZURE_OPENAI_API_KEY = os.getenv("AZURE_OPENAI_API_KEY")
     AZURE_OPENAI_ENDPOINT = os.getenv("AZURE_OPENAI_ENDPOINT")
@@ -79,3 +79,18 @@ class Config:
 from opentelemetry import trace
 
 tracer = trace.get_tracer(__name__)
+
+
+# class Animal:
+#     def __init__(self, name):
+#         self.name = name
+    
+#     @staticmethod
+#     def speak():
+#         return "Animal says hello"
+
+# # dog = Animal("Dog") # object of the class Animal
+# # print(dog.speak()) # Animal says hello
+ 
+
+# Animal.speak() # Animal says hello

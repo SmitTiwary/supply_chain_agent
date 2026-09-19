@@ -1,8 +1,13 @@
 import os
+import sys
 import json
 import logging
 import asyncio
 import pandas as pd
+
+# Add project root to sys.path so `src` is importable when run directly
+# (python evaluations/eval_script.py) rather than as a module.
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from ragas import evaluate
 from ragas.metrics import faithfulness, answer_relevancy
@@ -31,26 +36,27 @@ async def run_ragas_evaluation():
     answers = []
     contexts = []
     ground_truths = []
-    
+
     for item in data:
         q = item["question"]
         questions.append(q)
-        ground_truths.append([item["ground_truth"]]) # Ragas expects list of strings
-        
+        ground_truths.append(item["ground_truth"])  # ragas SingleTurnSample.reference expects a plain string
+
         # Run chain
         logger.info(f"Generating answer for: {q}")
         result = assistant.execute_query(q)
-        
+
         answers.append(result.get("response", "No response"))
         # Context is tricky here, we can pass the raw data snippet or the reasoning
         # For this example, we assume the 'data' field from chain is the retrieved context
         contexts.append([result.get("data", "")])
-        
+
+    # Column names must match ragas' SingleTurnSample fields (ragas>=0.2 schema)
     dataset_dict = {
-        "question": questions,
-        "answer": answers,
-        "contexts": contexts,
-        "ground_truth": ground_truths
+        "user_input": questions,
+        "response": answers,
+        "retrieved_contexts": contexts,
+        "reference": ground_truths,
     }
     
     hf_dataset = Dataset.from_dict(dataset_dict)

@@ -14,3 +14,4 @@ This directory contains the core application logic.
 - **`config.py`**: Manages environment variables and sets up OpenTelemetry (logging/tracing).
 
 - sentence for testing
+- sentence 2 for testing
